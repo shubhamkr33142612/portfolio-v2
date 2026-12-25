@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shubham Yadav — WordPress &amp; PHP Developer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131313'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='27' text-anchor='middle' fill='%23c8f31d'%3ESY%3C/text%3E%3C/svg%3E" />
+<meta name="description" content="Portfolio of Shubham Yadav — WordPress Developer at Wbcom Designs. PHP · MySQL · REST API · JavaScript. Building WordPress plugins MediaVerse & Learnomy." />
+<meta name="theme-color" content="#f2efe6" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Shubham Yadav — WordPress &amp; PHP Developer" />
+<meta property="og:description" content="Portfolio of Shubham Yadav — WordPress Developer at Wbcom Designs. PHP · MySQL · REST API · JavaScript. Building WordPress plugins MediaVerse & Learnomy." />
+<meta name="twitter:card" content="summary" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --paper: #f2efe6;
+    --paper2: #eae6d8;
+    --ink: #131313;
+    --muted: #5c594f;
+    --line: rgba(19,19,19,.16);
+    --lime: #c8f31d;
+    --lime-dark: #9bc400;
+    --violet: #6c4bff;
+    --dark: #131313;
+    --radius: 22px;
+  }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    font-family: "Space Grotesk", system-ui, Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+  ::selection { background: var(--lime); color: var(--ink); }
+  a { color: inherit; }
+  img { max-width: 100%; }
+
+  /* ---------- grain ---------- */
+  .grain {
+    position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- scroll progress ---------- */
+  #progress { position: fixed; top: 0; left: 0; height: 4px; width: 0%; background: var(--ink); z-index: 300; }
+
+  /* ---------- preloader ---------- */
+  #preloader {
+    position: fixed; inset: 0; z-index: 400; background: var(--dark); color: var(--paper);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem;
+    transition: transform .8s cubic-bezier(.7,0,.2,1);
+  }
+  #preloader.done { transform: translateY(-101%); pointer-events: none; }
+  #preloader .count { font-family: Anton, sans-serif; font-size: clamp(4rem, 14vw, 9rem); line-height: 1; }
+  #preloader .count em { color: var(--lime); font-style: normal; }
+  #preloader .pname { font-family: "Space Mono", monospace; letter-spacing: .35em; text-transform: uppercase; font-size: .8rem; color: rgba(242,239,230,.65); }
+  #preloader .pbar { width: min(320px, 70vw); height: 3px; background: rgba(255,255,255,.15); margin-top: 1.2rem; border-radius: 99px; overflow: hidden; }
+  #preloader .pbar i { display: block; height: 100%; width: 0%; background: var(--lime); }
+
+  /* ---------- custom cursor ---------- */
+  #cursorDot, #cursorRing { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 350; border-radius: 50%; display: none; }
+  #cursorDot { width: 8px; height: 8px; background: var(--ink); transform: translate(-50%,-50%); }
+  #cursorRing { width: 38px; height: 38px; border: 1.5px solid var(--ink); transform: translate(-50%,-50%); transition: width .25s, height .25s, background .25s, opacity .25s; opacity: .55; }
+  #cursorRing.grow { width: 64px; height: 64px; background: rgba(200,243,29,.35); opacity: 1; }
+  @media (pointer: fine) { #cursorDot, #cursorRing { display: block; } }
+
+  /* ---------- nav ---------- */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(242,239,230,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav { max-width: 1280px; margin: 0 auto; padding: .8rem 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .logo { font-family: Anton, sans-serif; font-size: 1.35rem; letter-spacing: .04em; text-decoration: none; display: flex; align-items: center; gap: .6rem; }
+  .logo .mark { background: var(--ink); color: var(--lime); padding: .28rem .55rem; border-radius: 10px; font-size: 1rem; }
+  .nav-links { display: flex; gap: .25rem; flex-wrap: wrap; }
+  .nav-links a { text-decoration: none; font-weight: 600; font-size: .9rem; padding: .45rem .85rem; border-radius: 999px; color: var(--muted); transition: .2s; }
+  .nav-links a:hover, .nav-links a.active { background: var(--ink); color: var(--paper); }
+  .nav-right { display: flex; align-items: center; gap: .8rem; font-family: "Space Mono", monospace; font-size: .78rem; }
+  .open-pill { display: inline-flex; align-items: center; gap: .45rem; background: var(--lime); border: 1px solid var(--ink); border-radius: 999px; padding: .35rem .8rem; font-weight: 700; }
+  .open-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(19,19,19,.35)} 70%{box-shadow:0 0 0 8px rgba(19,19,19,0)} 100%{box-shadow:0 0 0 0 rgba(19,19,19,0)} }
+
+  main { position: relative; z-index: 1; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 1.4rem; }
+  section { padding: 7.5rem 0 1rem; }
+
+  .sec-head { display: flex; align-items: baseline; gap: 1.1rem; border-top: 2px solid var(--ink); padding-top: 1.1rem; margin-bottom: 2.4rem; }
+  .sec-head .no { font-family: "Space Mono", monospace; font-weight: 700; background: var(--ink); color: var(--lime); padding: .2rem .6rem; border-radius: 8px; font-size: .85rem; }
+  .sec-head h2 { font-family: Anton, sans-serif; font-size: clamp(1.9rem, 5vw, 3.2rem); letter-spacing: .02em; text-transform: uppercase; line-height: 1; }
+  .sec-head .hint { margin-left: auto; font-family: "Space Mono", monospace; font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .15em; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(46px); transition: opacity .85s ease, transform .85s cubic-bezier(.2,.8,.25,1); }
+  .reveal.left { transform: translateX(-54px); }
+  .reveal.right { transform: translateX(54px); }
+  .reveal.in { opacity: 1; transform: none; }
+  .d1 { transition-delay: .12s; } .d2 { transition-delay: .24s; } .d3 { transition-delay: .36s; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding-top: 8.5rem; position: relative;
+    background-image:
+      linear-gradient(to right, rgba(19,19,19,.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(19,19,19,.055) 1px, transparent 1px);
+    background-size: 88px 88px;
+  }
+  .hero-top { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-family: "Space Mono", monospace; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .hero-name { position: relative; margin-top: 1.2rem; }
+  .hero-name h1 {
+    font-family: Anton, sans-serif; text-transform: uppercase; line-height: .92; letter-spacing: .005em;
+    font-size: clamp(4.2rem, 15.5vw, 13.5rem);
+  }
+  .hero-name .line1 { display: block; }
+  .hero-name .line2 {
+    display: block; color: transparent;
+    -webkit-text-stroke: 2.5px var(--ink);
+  }
+  .hero-name h1 .lt { display: inline-block; opacity: 0; transform: translateY(70%) rotate(4deg); }
+  body.loaded .hero-name h1 .lt { animation: letterUp .8s cubic-bezier(.2,1.2,.3,1) forwards; }
+  @keyframes letterUp { to { opacity: 1; transform: translateY(0) rotate(0); } }
+
+  .hero-card {
+    position: absolute; right: 2%; top: 42%; width: min(300px, 42vw); aspect-ratio: 4/5;
+    background: var(--dark); color: var(--paper); border-radius: var(--radius);
+    border: 2px solid var(--ink); box-shadow: 12px 12px 0 var(--lime);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem;
+    transform: rotate(4deg); z-index: 3;
+  }
+  .hero-card .mono { font-family: Anton, sans-serif; font-size: clamp(3rem, 8vw, 5rem); line-height: 1; color: var(--lime); }
+  .hero-card .role { font-family: "Space Mono", monospace; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(242,239,230,.7); padding: 0 1rem; text-align: center; }
+  .hero-card .loc { font-size: .85rem; font-weight: 700; }
+
+  .rot-badge { position: absolute; right: calc(2% + min(300px,42vw) - 46px); top: calc(42% - 46px); width: 92px; height: 92px; z-index: 4; }
+  .rot-badge::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--lime); border: 2px solid var(--ink); }
+  .rot-badge svg { width: 100%; height: 100%; animation: spin 14s linear infinite; position: relative; }
+  .rot-badge .center-arrow {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-size: 1.3rem; font-weight: 700; background: var(--ink); color: var(--lime); border: 2px solid var(--ink); border-radius: 50%;
+    width: 42px; height: 42px; margin: auto; z-index: 2;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .rot-badge svg text { font-family: "Space Mono", monospace; font-size: 10.5px; letter-spacing: .22em; fill: var(--ink); font-weight: 700; }
+
+  .manifesto { font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 600; line-height: 1.25; max-width: 720px; margin-top: 2.2rem; }
+  .manifesto em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; background: var(--lime); padding: 0 .35em; border-radius: 8px; }
+
+  .typed-pill {
+    display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.3rem;
+    font-family: "Space Mono", monospace; font-size: .9rem; background: var(--ink); color: var(--paper);
+    padding: .55rem 1.1rem; border-radius: 999px;
+  }
+  .typed-pill .caret { width: 8px; height: 1em; background: var(--lime); animation: blink .8s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .cta-row { display: flex; gap: .9rem; flex-wrap: wrap; margin-top: 1.8rem; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 700; font-size: .98rem;
+    padding: .95rem 2rem; border-radius: 999px; border: 2px solid var(--ink);
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    will-change: transform;
+  }
+  .btn-lime { background: var(--lime); color: var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+  .btn-lime:hover { transform: translate(-2px,-2px); box-shadow: 8px 8px 0 var(--ink); }
+  .btn-outline { background: transparent; color: var(--ink); }
+  .btn-outline:hover { background: var(--ink); color: var(--lime); }
+
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    border-top: 2px solid var(--ink); margin-top: 3.4rem;
+  }
+  .hstat { padding: 1.4rem 1.2rem 1.6rem; border-right: 1px solid var(--line); }
+  .hstat:last-child { border-right: none; }
+  .hstat .num { font-family: Anton, sans-serif; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1; }
+  .hstat .num .plus { color: var(--lime-dark); }
+  .hstat .lbl { font-family: "Space Mono", monospace; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: .45rem; }
+
+  /* ---------- marquee ---------- */
+  .marquee { background: var(--ink); color: var(--lime); overflow: hidden; padding: .85rem 0; margin-top: 4.5rem; transform: rotate(-1.1deg) scale(1.02); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+  .marquee .track { display: flex; gap: 2.2rem; width: max-content; animation: marquee 22s linear infinite; font-family: Anton, sans-serif; font-size: 1.25rem; letter-spacing: .06em; white-space: nowrap; text-transform: uppercase; }
+  .marquee .track span i { font-style: normal; color: var(--paper); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ---------- ABOUT / bento ---------- */
+  .big-statement { font-size: clamp(1.6rem, 4.2vw, 2.7rem); font-weight: 600; line-height: 1.3; max-width: 980px; margin-bottom: 2.6rem; }
+  .big-statement .w { opacity: .14; transition: opacity .5s ease; }
+  .big-statement .w.on { opacity: 1; }
+  .big-statement em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; }
+
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .tile { border: 2px solid var(--ink); border-radius: var(--radius); padding: 1.5rem; background: #fff8; }
+  .tile.dark { background: var(--dark); color: var(--paper); }
+  .tile.lime { background: var(--lime); }
+  .tile .t-label { font-family: "Space Mono", monospace; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; opacity: .65; font-weight: 700; }
+  .tile h3 { font-size: 1.35rem; margin: .5rem 0 .4rem; line-height: 1.25; }
+  .tile p { font-size: .95rem; opacity: .82; }
+  .tile.span2 { grid-column: span 2; }
+  .tile.tall { grid-row: span 2; }
+  .tile .big { font-family: Anton, sans-serif; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1; margin-top: .4rem; }
+
+  /* ---------- SKILLS list ---------- */
+  .skill-row {
+    display: grid; grid-template-columns: 64px 1fr auto auto; align-items: center; gap: 1rem;
+    padding: 1.35rem 1rem; border-top: 1.5px solid var(--line);
+    transition: background .25s ease, color .25s ease, padding-left .25s ease;
+  }
+  .skill-row:last-child { border-bottom: 1.5px solid var(--line); }
+  .skill-row:hover { background: var(--ink); color: var(--paper); padding-left: 1.6rem; border-radius: 12px; }
+  .skill-row .idx { font-family: "Space Mono", monospace; font-weight: 700; opacity: .55; }
+  .skill-row .name { font-family: Anton, sans-serif; font-size: clamp(1.25rem, 3.4vw, 2rem); text-transform: uppercase; letter-spacing: .02em; }
+  .skill-row .desc { font-size: .88rem; opacity: .65; max-width: 380px; }
+  .lvl { font-family: "Space Mono", monospace; font-size: .72rem; font-weight: 700; letter-spacing: .12em; padding: .35rem .8rem; border-radius: 999px; border: 1.5px solid currentColor; white-space: nowrap; }
+  .skill-row:hover .lvl { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+
+  /* ---------- WORK ---------- */
+  .work-card {
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 2rem; align-items: center;
+    padding: 2.4rem 0; border-top: 1.5px solid var(--line);
+  }
+  .work-card:last-child { border-bottom: 1.5px solid var(--line); }
+  .work-card.flip .visual { order: 2; }
+  .visual {
+    border: 2px solid var(--ink); border-radius: var(--radius); aspect-ratio: 16/10.5;
+    position: relative; overflow: hidden; display: grid; place-items: center;
+    box-shadow: 9px 9px 0 var(--ink);
+  }
+  .visual .v-word { font-family: Anton, sans-serif; font-size: clamp(2.4rem, 7vw, 4.6rem); text-transform: uppercase; line-height: .95; text-align: center; z-index: 2; transition: transform .5s cubic-bezier(.2,.8,.25,1); }
+  .visual .v-ico { position: absolute; font-size: clamp(4rem, 12vw, 7.5rem); opacity: .22; z-index: 1; }
+  .work-card:hover .visual .v-word { transform: scale(1.08) rotate(-1.5deg); }
+  .visual .v-tag { position: absolute; top: 1rem; left: 1rem; z-index: 3; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 999px; padding: .25rem .8rem; font-family: "Space Mono", monospace; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+  .v1 { background: linear-gradient(130deg, #c8f31d, #7ee081); }
+  .v2 { background: linear-gradient(130deg, #131313, #3a3455); color: var(--lime); }
+  .v3 { background: linear-gradient(130deg, #ffb03a, #ff5ca8); }
+  .v4 { background: linear-gradient(130deg, #6c4bff, #00d4ff); color: #fff; }
+  .v5 { background: linear-gradient(130deg, #0d1b2a, #14532d); color: #7dffb0; }
+  .v6 { background: linear-gradient(130deg, #f2efe6, #d8d2bd); }
+
+  .work-meta .w-index { font-family: "Space Mono", monospace; font-weight: 700; color: var(--lime-dark); }
+  .work-meta h3 { font-family: Anton, sans-serif; font-size: clamp(1.6rem, 4vw, 2.4rem); text-transform: uppercase; line-height: 1.08; margin: .35rem 0 .2rem; }
+  .work-meta .co { font-family: "Space Mono", monospace; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .work-meta p { margin-top: .8rem; color: #35332b; max-width: 520px; }
+  .work-meta ul { list-style: none; margin-top: .7rem; }
+  .work-meta ul li { padding-left: 1.4rem; position: relative; margin-top: .3rem; color: #35332b; font-size: .95rem; }
+  .work-meta ul li::before { content: "→"; position: absolute; left: 0; font-weight: 700; color: var(--lime-dark); }
+  .tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.1rem; }
+  .tag { font-family: "Space Mono", monospace; font-size: .72rem; font-weight: 700; padding: .32rem .75rem; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; }
+  .tag.fill { background: var(--lime); }
+
+  /* ---------- EXPERIENCE rows ---------- */
+  .exp-row {
+    display: grid; grid-template-columns: 1fr auto auto; gap: 1.2rem; align-items: center;
+    padding: 1.7rem 1rem; border-top: 1.5px solid var(--line); transition: background .25s, color .25s, padding-left .25s;
+  }
+  .exp-row:last-child { border-bottom: 1.5px solid var(--line); }
+  .exp-row:hover { background: var(--ink); color: var(--paper); padding-left: 1.7rem; border-radius: 12px; }
+  .exp-row .role { font-family: Anton, sans-serif; font-size: clamp(1.3rem, 3.6vw, 2.1rem); text-transform: uppercase; line-height: 1.1; }
+  .exp-row .org { font-weight: 700; }
+  .exp-row .period { font-family: "Space Mono", monospace; font-size: .82rem; font-weight: 700; white-space: nowrap; }
+  .exp-row:hover .period { color: var(--lime); }
+  .exp-detail { grid-column: 1 / -1; color: inherit; opacity: .72; font-size: .95rem; max-width: 820px; }
+
+  /* ---------- SERVICES accordion ---------- */
+  details.svc { border-top: 1.5px solid var(--line); }
+  details.svc:last-child { border-bottom: 1.5px solid var(--line); }
+  details.svc summary {
+    list-style: none; cursor: pointer; display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 1rem;
+    padding: 1.5rem 1rem;
+  }
+  details.svc summary::-webkit-details-marker { display: none; }
+  details.svc summary .idx { font-family: "Space Mono", monospace; font-weight: 700; opacity: .55; }
+  details.svc summary .ttl { font-family: Anton, sans-serif; font-size: clamp(1.3rem, 3.6vw, 2.1rem); text-transform: uppercase; }
+  details.svc summary .plus { font-size: 1.6rem; font-weight: 700; transition: transform .3s; border: 2px solid var(--ink); border-radius: 50%; width: 42px; height: 42px; display: grid; place-items: center; background: var(--lime); }
+  details.svc[open] summary .plus { transform: rotate(45deg); }
+  details.svc .body { padding: 0 1rem 1.8rem 5.2rem; color: #35332b; max-width: 760px; }
+
+  /* ---------- FOOTER CTA ---------- */
+  .cta-dark { background: var(--dark); color: var(--paper); margin-top: 7rem; padding: 6.5rem 0 0; position: relative; overflow: hidden; }
+  .cta-dark .kicker { font-family: "Space Mono", monospace; letter-spacing: .3em; text-transform: uppercase; font-size: .78rem; color: var(--lime); text-align: center; }
+  .cta-dark h2 { font-family: Anton, sans-serif; text-transform: uppercase; text-align: center; line-height: .95; font-size: clamp(3rem, 11vw, 9.5rem); margin-top: 1rem; }
+  .cta-dark h2 em { font-family: "Instrument Serif", serif; font-style: italic; text-transform: lowercase; color: var(--lime); font-weight: 400; }
+  .cta-center { display: flex; justify-content: center; margin: 2.6rem 0 4rem; }
+  .circle-btn {
+    width: 168px; height: 168px; border-radius: 50%; background: var(--lime); color: var(--ink);
+    display: grid; place-items: center; text-align: center; text-decoration: none; font-weight: 700;
+    border: 2px solid var(--lime); transition: background .25s, color .25s; font-size: 1rem; line-height: 1.35;
+    will-change: transform;
+  }
+  .circle-btn:hover { background: var(--paper); }
+  .footer-bar {
+    border-top: 1px solid rgba(242,239,230,.18); padding: 1.4rem 0 1.8rem;
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    font-family: "Space Mono", monospace; font-size: .78rem; color: rgba(242,239,230,.6); text-transform: uppercase; letter-spacing: .1em;
+  }
+  .footer-bar a { color: var(--lime); text-decoration: none; font-weight: 700; }
+
+  @media (max-width: 900px) {
+    .bento { grid-template-columns: repeat(2, 1fr); }
+    .hero { padding-top: 7.6rem; padding-bottom: 4rem; }
+    .hero-card {
+      position: relative; top: auto; right: auto; bottom: auto;
+      width: min(230px, 58vw); margin: 1.5rem 0 0 auto;
+      transform: rotate(2deg); box-shadow: 8px 8px 0 var(--lime);
+      padding: 1.4rem 1rem;
+    }
+    .rot-badge { display: none; }
+    nav { padding: .6rem 1.1rem; row-gap: .45rem; }
+    .nav-right .local-time { display: none; }
+    .nav-links {
+      order: 3; flex: 1 0 100%; flex-wrap: nowrap;
+      overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      margin: 0 -1.1rem; padding: 0 1.1rem;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { white-space: nowrap; padding: .35rem .75rem; font-size: .84rem; }
+    section { padding: 6rem 0 1rem; scroll-margin-top: 16px; }
+  }
+  @media (max-width: 760px) {
+    .work-card { grid-template-columns: 1fr; }
+    .work-card.flip .visual { order: 0; }
+    .skill-row { grid-template-columns: 44px 1fr auto; gap: .7rem; }
+    .skill-row .desc { display: none; }
+    .skill-row .name { font-size: 1.15rem; }
+    .exp-row { grid-template-columns: 1fr; gap: .25rem; }
+    .exp-row > div[aria-hidden="true"] { display: none; }
+    details.svc .body { padding-left: 1rem; }
+  }
+  @media (max-width: 560px) {
+    .bento { grid-template-columns: 1fr; }
+    .tile.span2 { grid-column: span 1; }
+    .hstat { border-right: none; border-bottom: 1px solid var(--line); padding: 1.1rem .4rem 1.2rem; }
+    .hstat:last-child { border-bottom: none; }
+    .hstat .num { font-size: 2.2rem; }
+  }
+  @media (max-width: 400px) {
+    .logo { font-size: 1.1rem; }
+    .open-pill { padding: .28rem .6rem; font-size: .68rem; }
+    .hero-name h1 { font-size: 3.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal, .hero-name h1 .lt, .big-statement .w { opacity: 1 !important; transform: none !important; transition: none; animation: none !important; }
+    .marquee .track, .rot-badge svg { animation: none; }
+  }
+</style>
+<noscript><style>#preloader{display:none}.reveal,.hero-name h1 .lt,.big-statement .w{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="cursorDot" aria-hidden="true"></div>
+<div id="cursorRing" aria-hidden="true"></div>
+
+<!-- PRELOADER -->
+<div id="preloader" aria-hidden="true">
+  <div class="count"><span id="loadCount">0</span><em>%</em></div>
+  <div class="pname">Shubham Yadav</div>
+  <div class="pbar"><i id="loadBar"></i></div>
+</div>
+
+<header>
+  <nav aria-label="Primary">
+    <a class="logo" href="#home"><span class="mark">SY</span> SHUBHAM&nbsp;YADAV</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#services">Services</a>
+    </div>
+    <div class="nav-right">
+      <span class="local-time" aria-label="Local time in Lucknow">Lucknow — <span class="clock">--:--</span></span>
+      <span class="open-pill"><span class="dot"></span>Open to work</span>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <div class="hero" id="home">
+    <div class="wrap">
+      <div class="hero-top reveal in">
+        <span>Portfolio © <span id="year1">2026</span></span>
+        <span>WordPress Developer — India</span>
+        <span>Based in Lucknow, IN</span>
+      </div>
+
+      <div class="hero-name">
+        <h1 aria-label="Shubham Yadav">
+          <span class="line1" data-letters="SHUBHAM"></span>
+          <span class="line2" data-letters="YADAV"></span>
+        </h1>
+
+        <div class="rot-badge" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <defs><path id="circlePath" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" /></defs>
+            <text><textPath href="#circlePath">WORDPRESS DEVELOPER • PHP • WOOCOMMERCE • </textPath></text>
+          </svg>
+          <div class="center-arrow">↓</div>
+        </div>
+
+        <div class="hero-card" aria-label="Shubham Yadav, WordPress Developer">
+          <div class="mono">SY</div>
+          <div class="role">WordPress Developer<br/>@ Wbcom Designs</div>
+          <div class="loc">📍 Lucknow, India</div>
+        </div>
+      </div>
+
+      <p class="manifesto">Coding with passion, <em>crafting with purpose</em> — building WordPress plugins that power communities and online learning.</p>
+
+      <div>
+        <span class="typed-pill" aria-live="polite"><span style="color:var(--lime)">›</span> <span id="typed"></span><span class="caret"></span></span>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-lime magnetic" href="#work">View selected work ↓</a>
+        <a class="btn btn-outline magnetic" href="https://www.linkedin.com/in/shubham-yadav-766628177/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hstat reveal"><div class="num"><span class="counter" data-target="3">0</span><span class="plus">+</span></div><div class="lbl">Years · WordPress products</div></div>
+        <div class="hstat reveal d1"><div class="num"><span class="counter" data-target="6">0</span></div><div class="lbl">Products shipped</div></div>
+        <div class="hstat reveal d2"><div class="num"><span class="counter" data-target="500">0</span><span class="plus">+</span></div><div class="lbl">LinkedIn connections</div></div>
+        <div class="hstat reveal d3"><div class="num">2021</div><div class="lbl">BTech · CSE graduate</div></div>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="track" id="marqueeTrack"></div>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about"><div class="wrap">
+    <div class="sec-head reveal"><span class="no">01</span><h2>About me</h2><span class="hint">( The short version )</span></div>
+
+    <p class="big-statement word-reveal">I'm a WordPress &amp; PHP developer from Lucknow who turns complex backend problems into plugin products — clean APIs, secure code, and interfaces that feel effortless.</p>
+
+    <div class="bento">
+      <div class="tile span2 reveal left">
+        <div class="t-label">The story</div>
+        <h3>From CS classrooms to production plugins</h3>
+        <p>BTech in Computer Science &amp; Engineering at Babu Banarasi Das Institute of Technology and Management (2017–2021). Since then, building WordPress and WooCommerce products with PHP, MySQL, REST APIs, JavaScript and jQuery — first at RTW Technologies, now at Wbcom Designs.</p>
+      </div>
+      <div class="tile dark reveal right">
+        <div class="t-label">Currently</div>
+        <h3>Web Developer — Wbcom Designs</h3>
+        <p>Nov 2025 → Present. Community &amp; LMS plugin products: MediaVerse and Learnomy. Also exploring automation &amp; MCP.</p>
+        <div class="big">2025</div>
+      </div>
+      <div class="tile lime reveal">
+        <div class="t-label">Previously</div>
+        <h3>Software Developer — RTW Technologies</h3>
+        <p>Jun 2023 – Nov 2025. WooCommerce products and site builds across pricing, RMA, PDF forms and WhatsApp notifications.</p>
+        <div class="big">2.4y</div>
+      </div>
+      <div class="tile reveal d1">
+        <div class="t-label">Education</div>
+        <h3>BTech — CSE</h3>
+        <p>Babu Banarasi Das Institute of Technology and Management, Lucknow · 2017–2021</p>
+      </div>
+      <div class="tile reveal d2">
+        <div class="t-label">Location / Time</div>
+        <h3>Greater Lucknow Area</h3>
+        <p>India · <span class="clock">--:--</span> IST · Remote / Hybrid / On-site</p>
+      </div>
+      <div class="tile span2 reveal d1">
+        <div class="t-label">Core stack</div>
+        <h3>WordPress · WooCommerce · PHP · MySQL · REST APIs · JavaScript · jQuery · HTML/CSS</h3>
+        <p>Plus: BuddyNext sync, AI moderation, payments &amp; payouts, MCP integrations.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills"><div class="wrap">
+    <div class="sec-head reveal"><span class="no">02</span><h2>Skills</h2><span class="hint">( What I do daily )</span></div>
+
+    <div class="skill-list">
+      <div class="skill-row reveal"><span class="idx">/01</span><span class="name">WordPress Plugins</span><span class="desc">Community, LMS &amp; membership plugins, hooks, CPTs, secure by the Codex</span><span class="lvl">Core</span></div>
+      <div class="skill-row reveal"><span class="idx">/02</span><span class="name">PHP &amp; MySQL</span><span class="desc">WooCommerce products, pricing engines, RMA &amp; form add-ons</span><span class="lvl">Core</span></div>
+      <div class="skill-row reveal"><span class="idx">/03</span><span class="name">REST APIs</span><span class="desc">Custom namespaces, permissions, pagination — e.g. learnomy/v1</span><span class="lvl">Core</span></div>
+      <div class="skill-row reveal"><span class="idx">/04</span><span class="name">JavaScript / jQuery</span><span class="desc">Front-end behaviour, admin UX, checkout &amp; plugin interfaces</span><span class="lvl">Strong</span></div>
+      <div class="skill-row reveal"><span class="idx">/05</span><span class="name">Automation &amp; MCP</span><span class="desc">AI workflows, moderation, Model Context Protocol integrations</span><span class="lvl">Growing</span></div>
+    </div>
+  </div></section>
+
+  <!-- ============ WORK ============ -->
+  <section id="work"><div class="wrap">
+    <div class="sec-head reveal"><span class="no">03</span><h2>Selected work</h2><span class="hint">( 2023 — 2026 )</span></div>
+
+    <article class="work-card reveal">
+      <div class="visual v1"><span class="v-tag">Featured</span><span class="v-ico" aria-hidden="true">🎓</span><span class="v-word">Learnomy</span></div>
+      <div class="work-meta">
+        <span class="w-index">01 / LMS PLUGIN</span>
+        <h3>Learnomy — WordPress LMS</h3>
+        <div class="co">Wbcom Designs · With checkout built in</div>
+        <p>Running courses and online academies — course builder, quizzes, certificates, payments, instructor payouts and a REST API.</p>
+        <ul><li>Course builder with quizzes &amp; certificates</li><li>Payments &amp; instructor payouts</li><li>Full learnomy/v1 REST API</li></ul>
+        <div class="tags"><span class="tag fill">WordPress</span><span class="tag">LMS</span><span class="tag">REST API</span><span class="tag">Payments</span></div>
+      </div>
+    </article>
+
+    <article class="work-card flip reveal">
+      <div class="visual v2"><span class="v-tag">Featured</span><span class="v-ico" aria-hidden="true">📸</span><span class="v-word">MediaVerse</span></div>
+      <div class="work-meta">
+        <span class="w-index">02 / COMMUNITY PLUGIN</span>
+        <h3>MediaVerse — Member Media Community</h3>
+        <div class="co">Wbcom Designs · Self-hosted</div>
+        <p>Your community's photos, videos and documents shouldn't live on a platform you don't control.</p>
+        <ul><li>Explore feed, uploads in seconds</li><li>Visibility: public / members / followers / only-me</li><li>Albums, collections, rich lightbox</li><li>AI moderation + BuddyNext sync &amp; messaging</li></ul>
+        <div class="tags"><span class="tag fill">Community</span><span class="tag">AI Moderation</span><span class="tag">BuddyNext</span></div>
+      </div>
+    </article>
+
+    <article class="work-card reveal">
+      <div class="visual v3"><span class="v-tag">WooCommerce</span><span class="v-ico" aria-hidden="true">💲</span><span class="v-word">Pricing AI</span></div>
+      <div class="work-meta">
+        <span class="w-index">03 / WOO EXTENSION</span>
+        <h3>Dynamic Pricing &amp; Discounts with AI</h3>
+        <div class="co">RTW Technologies</div>
+        <p>Dynamic pricing and discount rules for WooCommerce stores, enhanced with AI.</p>
+        <div class="tags"><span class="tag fill">WooCommerce</span><span class="tag">AI</span><span class="tag">Pricing</span></div>
+      </div>
+    </article>
+
+    <article class="work-card flip reveal">
+      <div class="visual v4"><span class="v-tag">WooCommerce</span><span class="v-ico" aria-hidden="true">↩️</span><span class="v-word">RMA</span></div>
+      <div class="work-meta">
+        <span class="w-index">04 / WOO EXTENSION</span>
+        <h3>Return, Refund &amp; Replace</h3>
+        <div class="co">RTW Technologies</div>
+        <p>Complete returns, refunds and replacement workflow built for WooCommerce stores.</p>
+        <div class="tags"><span class="tag fill">WooCommerce</span><span class="tag">RMA</span><span class="tag">Orders</span></div>
+      </div>
+    </article>
+
+    <article class="work-card reveal">
+      <div class="visual v5"><span class="v-tag">WooCommerce</span><span class="v-ico" aria-hidden="true">💬</span><span class="v-word">WhatsApp</span></div>
+      <div class="work-meta">
+        <span class="w-index">05 / INTEGRATION</span>
+        <h3>WhatsApp Order Notifications</h3>
+        <div class="co">RTW Technologies</div>
+        <p>WhatsApp Business order notifications for WooCommerce stores.</p>
+        <div class="tags"><span class="tag fill">WooCommerce</span><span class="tag">WhatsApp API</span></div>
+      </div>
+    </article>
+
+    <article class="work-card flip reveal">
+      <div class="visual v6"><span class="v-tag">Form Add-on</span><span class="v-ico" aria-hidden="true">📄</span><span class="v-word">PDF Name</span></div>
+      <div class="work-meta">
+        <span class="w-index">06 / WP ADD-ON</span>
+        <h3>PDF File Name Add-on for CF7</h3>
+        <div class="co">RTW Technologies · Contact Form 7</div>
+        <p>Custom PDF file naming for Contact Form 7 PDF &amp; Database submissions.</p>
+        <div class="tags"><span class="tag fill">Contact Form 7</span><span class="tag">PDF</span></div>
+      </div>
+    </article>
+  </div></section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience"><div class="wrap">
+    <div class="sec-head reveal"><span class="no">04</span><h2>Experience</h2><span class="hint">( Career path )</span></div>
+
+    <div class="exp-row reveal">
+      <div><div class="role">Web Developer</div><div class="org">Wbcom Designs</div></div>
+      <div class="period">NOV 2025 — PRESENT</div><div aria-hidden="true">↗</div>
+      <p class="exp-detail">WordPress community &amp; LMS plugin products (MediaVerse, Learnomy) with PHP, MySQL, REST APIs and JavaScript — plus automation &amp; MCP work.</p>
+    </div>
+    <div class="exp-row reveal">
+      <div><div class="role">Software Developer</div><div class="org">RTW Technologies Pvt. Ltd.</div></div>
+      <div class="period">JUN 2023 — NOV 2025</div><div aria-hidden="true">↗</div>
+      <p class="exp-detail">WordPress/WooCommerce products &amp; site builds — Dynamic Pricing with AI, RMA, CF7 PDF File Name add-on, WhatsApp Business notifications.</p>
+    </div>
+    <div class="exp-row reveal">
+      <div><div class="role">BTech — CSE</div><div class="org">Babu Banarasi Das Institute of Technology &amp; Management, Lucknow</div></div>
+      <div class="period">2017 — 2021</div><div aria-hidden="true">↗</div>
+      <p class="exp-detail">Computer Science &amp; Engineering foundation behind the plugin engineering practice.</p>
+    </div>
+  </div></section>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services"><div class="wrap">
+    <div class="sec-head reveal"><span class="no">05</span><h2>Services</h2><span class="hint">( Click to expand )</span></div>
+
+    <details class="svc reveal" open>
+      <summary><span class="idx">/01</span><span class="ttl">WordPress Plugins</span><span class="plus" aria-hidden="true">+</span></summary>
+      <div class="body">Custom plugin development from scratch — community, LMS, membership and utility plugins following WordPress coding standards, with secure endpoints and clean admin experiences.</div>
+    </details>
+    <details class="svc reveal">
+      <summary><span class="idx">/02</span><span class="ttl">WooCommerce Extensions</span><span class="plus" aria-hidden="true">+</span></summary>
+      <div class="body">Pricing &amp; discounts, RMA workflows, order notifications and checkout enhancements tailored to how your store actually operates.</div>
+    </details>
+    <details class="svc reveal">
+      <summary><span class="idx">/03</span><span class="ttl">REST APIs</span><span class="plus" aria-hidden="true">+</span></summary>
+      <div class="body">Documented WordPress REST endpoints — custom namespaces (like learnomy/v1), permission callbacks, pagination and input sanitization, ready for apps and third-party integrations.</div>
+    </details>
+    <details class="svc reveal">
+      <summary><span class="idx">/04</span><span class="ttl">LMS &amp; Community</span><span class="plus" aria-hidden="true">+</span></summary>
+      <div class="body">Courses, quizzes, certificates, payments &amp; instructor payouts; feeds, albums, role-based visibility, privacy controls and AI moderation.</div>
+    </details>
+    <details class="svc reveal">
+      <summary><span class="idx">/05</span><span class="ttl">Automation &amp; MCP</span><span class="plus" aria-hidden="true">+</span></summary>
+      <div class="body">Workflow automation and Model Context Protocol integrations connecting WordPress products with modern AI tooling.</div>
+    </details>
+  </div></section>
+</main>
+
+<!-- ============ FOOTER CTA ============ -->
+<footer class="cta-dark" id="contact">
+  <div class="wrap">
+    <p class="kicker reveal">Got a project in mind?</p>
+    <h2 class="reveal">Let's work<br/><em>together</em></h2>
+    <div class="cta-center reveal">
+      <a class="circle-btn magnetic" href="https://www.linkedin.com/in/shubham-yadav-766628177/" target="_blank" rel="noopener">Connect<br/>on LinkedIn ↗</a>
+    </div>
+    <div class="footer-bar">
+      <span>© <span id="year2">2026</span> Shubham Yadav</span>
+      <span>Lucknow, India — <span class="clock">--:--</span> IST</span>
+      <span>WordPress Developer @ Wbcom Designs</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const year = new Date().getFullYear();
+  document.getElementById('year1').textContent = year;
+  document.getElementById('year2').textContent = year;
+
+  /* ---------- build hero letters ---------- */
+  document.querySelectorAll('[data-letters]').forEach(el => {
+    const word = el.dataset.letters;
+    [...word].forEach((ch, i) => {
+      const s = document.createElement('span');
+      s.className = 'lt';
+      s.style.animationDelay = (i * 0.06) + 's';
+      s.textContent = ch;
+      el.appendChild(s);
+    });
+  });
+
+  /* ---------- marquee content (duplicated for seamless loop) ---------- */
+  const words = ['WordPress Developer', 'PHP', 'WooCommerce', 'REST API', 'LMS Plugins', 'Community Plugins', 'MySQL', 'JavaScript'];
+  const chunk = words.map(w => '<span>' + w + ' <i>✦</i></span>').join('');
+  document.getElementById('marqueeTrack').innerHTML = chunk + chunk;
+
+  /* ---------- preloader ---------- */
+  const pre = document.getElementById('preloader');
+  const loadCount = document.getElementById('loadCount');
+  const loadBar = document.getElementById('loadBar');
+  if (reducedMotion) {
+    pre.classList.add('done');
+    document.body.classList.add('loaded');
+  } else {
+    let p = 0;
+    const iv = setInterval(() => {
+      p += Math.random() * 14 + 4;
+      if (p >= 100) {
+        p = 100; clearInterval(iv);
+        loadCount.textContent = '100'; loadBar.style.width = '100%';
+        setTimeout(() => { pre.classList.add('done'); document.body.classList.add('loaded'); }, 250);
+      } else {
+        loadCount.textContent = Math.floor(p);
+        loadBar.style.width = p + '%';
+      }
+    }, 90);
+  }
+
+  /* ---------- local time (Asia/Kolkata) ---------- */
+  function tickClock() {
+    const t = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true }).format(new Date());
+    document.querySelectorAll('.clock').forEach(c => c.textContent = t.toUpperCase());
+  }
+  tickClock(); setInterval(tickClock, 10000);
+
+  /* ---------- typed roles ---------- */
+  const roles = ['WordPress Developer', 'PHP & MySQL Developer', 'WooCommerce Specialist', 'REST API Builder', 'LMS Plugin Developer', 'Community Plugin Developer'];
+  const typedEl = document.getElementById('typed');
+  if (reducedMotion) {
+    typedEl.textContent = roles[0];
+  } else {
+    let ri = 0, ci = 0, deleting = false;
+    (function type() {
+      const word = roles[ri];
+      typedEl.textContent = word.slice(0, ci);
+      let delay = deleting ? 36 : 74;
+      if (!deleting && ci === word.length) { delay = 1500; deleting = true; }
+      else if (deleting && ci === 0) { deleting = false; ri = (ri + 1) % roles.length; delay = 320; }
+      else ci += deleting ? -1 : 1;
+      setTimeout(type, delay);
+    })();
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  /* ---------- about statement word reveal ---------- */
+  const statement = document.querySelector('.word-reveal');
+  if (statement) {
+    statement.innerHTML = statement.textContent.trim().split(/\s+/).map(w => '<span class="w">' + w + '</span>').join(' ');
+    const wordsIn = statement.querySelectorAll('.w');
+    const wObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          wordsIn.forEach((w, i) => setTimeout(() => w.classList.add('on'), i * 45));
+          wObs.unobserve(statement);
+        }
+      });
+    }, { threshold: 0.35 });
+    if (reducedMotion) wordsIn.forEach(w => w.classList.add('on'));
+    else wObs.observe(statement);
+  }
+
+  /* ---------- counters ---------- */
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target, target = +el.dataset.target;
+      countObs.unobserve(el);
+      if (reducedMotion) { el.textContent = target; return; }
+      const dur = 1400, start = performance.now();
+      (function step(now) {
+        const p = Math.min((now - start) / dur, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      })(start);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.counter').forEach(c => countObs.observe(c));
+
+  /* ---------- scrollspy ---------- */
+  const navLinks = document.querySelectorAll('#navLinks a');
+  const spyObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  ['about','skills','work','experience','services'].forEach(id => {
+    const s = document.getElementById(id); if (s) spyObs.observe(s);
+  });
+
+  /* ---------- scroll progress ---------- */
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+  }, { passive: true });
+
+  /* ---------- custom cursor ---------- */
+  if (window.matchMedia('(pointer: fine)').matches && !reducedMotion) {
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+    window.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+    });
+    (function loop() {
+      rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(loop);
+    })();
+    document.addEventListener('mouseover', e => {
+      ring.classList.toggle('grow', !!e.target.closest('a, button, summary, .work-card, .skill-row, .exp-row'));
+    });
+  }
+
+  /* ---------- magnetic buttons ---------- */
+  if (window.matchMedia('(pointer: fine)').matches && !reducedMotion) {
+    document.querySelectorAll('.magnetic').forEach(el => {
+      el.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) * 0.28;
+        const y = (e.clientY - r.top - r.height / 2) * 0.28;
+        el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+    });
+  }
+</script>
+</body>
+</html>
