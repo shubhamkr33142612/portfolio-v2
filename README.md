@@ -104,4 +104,4 @@ Roles, dates, education, location, products and stats come from Shubham's Linked
 
 ---
 
-© 2026 Shubham Yadav · Personal portfolio; design and content not licensed for reuse.
+© 2027 Shubham Yadav · Personal portfolio; design and content not licensed for reuse.
