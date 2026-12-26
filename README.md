@@ -17,7 +17,7 @@ A ground-up redesign built after researching current developer-portfolio work on
 | — | Hero | Oversized **SHUBHAM / YADAV** masthead, rotating SVG badge, profile card, typed role switcher, stat counters and marquee ticker |
 | 01 | About | Word-by-word statement reveal + bento tiles (story, current role, previous role, education, location/time, core stack) |
 | 02 | Skills | Editorial index rows: WordPress plugins, PHP & MySQL, REST APIs, JavaScript/jQuery, automation & MCP |
-| 03 | Selected work | 6 products: Learnomy (LMS), MediaVerse (community media), WooCommerce Dynamic Pricing & Discounts with AI, Return, Refund & Replace (RMA), WhatsApp order notifications, PDF File Name add-on for Contact Form 7 — each with a real live-site capture linking to its public page |
+| 03 | Selected work | 7 products: Learnomy (LMS), MediaVerse (photo & video sharing), WooCommerce Dynamic Pricing & Discounts with AI, Return, Refund & Replace (RMA), WhatsApp order notifications, PDF File Name add-on for Contact Form 7, BuddyNext (community platform) — each with a real live-site capture linking to its public page |
 | 04 | Experience | Wbcom Designs (Nov 2025 – Present), RTW Technologies (Jun 2023 – Nov 2025), BTech CSE (2017–2021) |
 | 05 | Services | Expandable accordion: WordPress plugins, WooCommerce extensions, REST APIs, LMS & community, automation & MCP |
 | — | Contact | Dark CTA panel with circular LinkedIn button + live IST clock |
@@ -39,9 +39,9 @@ A ground-up redesign built after researching current developer-portfolio work on
 
 ## Tech
 
-- **One page:** `index.html` holds the markup, inline CSS and vanilla JS (~50 KB)
+- **One page:** `index.html` holds the markup, inline CSS and vanilla JS (~51 KB)
 - **Fonts:** Anton, Instrument Serif, Space Grotesk, Space Mono via Google Fonts, with system fallbacks
-- **Graphics:** six enhanced live-site captures in `assets/work/` (1440×945 JPG, 134–200 KB each, lazy-loaded with intrinsic `width`/`height`), plus an inline SVG badge and an inline data-URI favicon — no third-party images, icon fonts or emoji
+- **Graphics:** seven enhanced live-site captures in `assets/work/` (1440×945 JPG, 134–196 KB each, lazy-loaded with intrinsic `width`/`height`), plus an inline SVG badge and an inline data-URI favicon — no third-party images, icon fonts or emoji
 - **Hosting-agnostic:** any static host works; this repo deploys with GitHub Pages (`main` → `/` root, `.nojekyll` present)
 
 ## Run locally
@@ -61,22 +61,23 @@ python -m http.server 8080
 portfolio-v2/
 ├── index.html                  ← the entire portfolio (HTML + CSS + JS)
 ├── assets/
-│   ├── work/                   ← live product captures, 1440×945 JPG (134–200 KB each)
+│   ├── work/                   ← live product captures, 1440×945 JPG (134–196 KB each)
 │   │   ├── learnomy.jpg
 │   │   ├── mediaverse.jpg
 │   │   ├── dynamic-pricing.jpg
 │   │   ├── rma.jpg
 │   │   ├── whatsapp.jpg
-│   │   └── pdf-addon.jpg
-│   ├── preview-desktop.png     ← full-page preview, 1280×8692
-│   └── preview-mobile.png      ← full-page mobile preview, 390×10802
+│   │   ├── pdf-addon.jpg
+│   │   └── buddynext.jpg
+│   ├── preview-desktop.png     ← full-page preview, 1280×9174
+│   └── preview-mobile.png      ← full-page mobile preview, 390×11530
 ├── .nojekyll
 └── README.md
 ```
 
 ## Work captures
 
-The six Selected work visuals are real screenshots taken from the live public pages (26 Dec 2026), captured at 2× resolution in Chrome and downsampled to 1440×945 JPG with a light colour/contrast/sharpen pass. Promo bars, cookie notices and chat widgets were hidden before capture; nothing in the screenshots is staged or composited.
+The seven Selected work visuals are real screenshots taken from the live public pages (26 Dec 2026), captured at 2× resolution in Chrome and downsampled to 1440×945 JPG with a light colour/contrast/sharpen pass. Promo bars, cookie notices and chat widgets were hidden before capture; nothing in the screenshots is staged or composited.
 
 | Card | Live source |
 | --- | --- |
@@ -86,6 +87,7 @@ The six Selected work visuals are real screenshots taken from the live public pa
 | Return, Refund & Replace (RMA) | https://codecanyon.net/item/return-replace-refund-exchange-for-woocommerce-rma/33040745 |
 | WhatsApp Order Notifications | https://woocommerce.com/products/whatsapp-notification-and-messaging/ |
 | PDF File Name Add-on for CF7 | https://redefiningtheweb.com/product/pdf-file-name-add-on-for-cf7/2112/ |
+| BuddyNext | https://buddynext.com/ |
 
 Each visual links to its live source in a new tab; the gradient panels show only while an image is loading or if it fails.
 
