@@ -148,8 +148,29 @@
   @keyframes spin { to { transform: rotate(360deg); } }
   .rot-badge svg text { font-family: "Space Mono", monospace; font-size: 10.5px; letter-spacing: .22em; fill: var(--ink); font-weight: 700; }
 
-  .manifesto { font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 600; line-height: 1.25; max-width: 720px; margin-top: 2.2rem; }
-  .manifesto em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; background: var(--lime); padding: 0 .35em; border-radius: 8px; }
+  .manifesto { font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 600; line-height: 1.25; max-width: 720px; margin-top: 2.2rem; position: relative; isolation: isolate; }
+  .manifesto em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; background: var(--lime); padding: 0 .35em; border-radius: 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  /* neon selector highlight: static lime fallback; JS builds the animated layer */
+  .manifesto.neon-on em { background: transparent; }
+  .neon-layer { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .neon-box { position: absolute; border-radius: 8px; will-change: box-shadow; }
+  .neon-fill { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; background: var(--lime); clip-path: inset(0 100% 0 0); }
+  .neon-box.on .neon-fill { clip-path: inset(0 0 0 0); }
+  .neon-fill::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 42%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.72) 50%, rgba(255,255,255,0)); transform: translateX(-160%) skewX(-18deg); }
+  .neon-box.on { animation: neonBreathe 3.2s ease-in-out infinite alternate both; animation-delay: var(--glow-delay, .8s); }
+  .neon-box.on .neon-fill::after { animation: neonSheen 5.8s cubic-bezier(.4,0,.2,1) infinite both; animation-delay: var(--sheen-delay, 1.2s); }
+  .neon-caret { position: absolute; left: 0; top: 0; width: 4px; height: 24px; border-radius: 99px; background: #f5ffc4; box-shadow: 0 0 0 1px rgba(19,19,19,.22), 0 0 10px 2px rgba(200,243,29,.95), 0 0 24px rgba(200,243,29,.7); will-change: transform; opacity: 0; transition: opacity .28s ease; }
+  .neon-caret.out { opacity: 0; }
+  .neon-layer.hot .neon-box { animation: none; box-shadow: 0 0 0 1.5px rgba(200,243,29,1), 0 0 24px rgba(200,243,29,.72), 0 0 46px rgba(200,243,29,.34); }
+  .neon-layer.hot .neon-fill { filter: brightness(1.06) saturate(1.08); }
+  @keyframes neonBreathe {
+    from { box-shadow: 0 0 0 1px rgba(200,243,29,.5), 0 0 9px rgba(200,243,29,.2), 0 0 0 rgba(200,243,29,0); }
+    to { box-shadow: 0 0 0 1.5px rgba(200,243,29,.95), 0 0 20px rgba(200,243,29,.55), 0 0 38px rgba(200,243,29,.26); }
+  }
+  @keyframes neonSheen {
+    0%, 52% { transform: translateX(-160%) skewX(-18deg); }
+    82%, 100% { transform: translateX(420%) skewX(-18deg); }
+  }
 
   .typed-pill {
     display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.3rem;
@@ -391,6 +412,9 @@
     .marquee .track, .rot-badge svg { animation: none; }
     .visual, .visual .v-shot, .visual .v-live, .visual .v-tag { transition: none; }
     .visual:hover, a.visual:focus-visible, .visual:hover .v-shot, .visual:focus-visible .v-shot { transform: none; }
+    .neon-layer { display: none !important; }
+    .manifesto.neon-on em { background: var(--lime); }
+    .neon-box, .neon-box .neon-fill::after { animation: none !important; }
   }
 </style>
 <noscript><style>#preloader{display:none}.reveal,.hero-name h1 .lt,.big-statement .w{opacity:1;transform:none}</style></noscript>
@@ -457,7 +481,7 @@
         </div>
       </div>
 
-      <p class="manifesto">Coding with passion, <em>crafting with purpose</em> — building WordPress plugins that power communities and online learning.</p>
+      <p class="manifesto">Coding with passion, <em class="neon-select">crafting with purpose</em> — building WordPress plugins that power communities and online learning.</p>
 
       <div>
         <span class="typed-pill" aria-live="polite"><span style="color:var(--lime)">›</span> <span id="typed"></span><span class="caret"></span></span>
@@ -861,7 +885,7 @@
       requestAnimationFrame(loop);
     })();
     document.addEventListener('mouseover', e => {
-      ring.classList.toggle('grow', !!e.target.closest('a, button, summary, .work-card, .skill-row, .exp-row'));
+      ring.classList.toggle('grow', !!e.target.closest('a, button, summary, .work-card, .skill-row, .exp-row, .neon-select'));
     });
   }
 
@@ -877,6 +901,197 @@
       el.addEventListener('mouseleave', () => { el.style.transform = ''; });
     });
   }
+
+  /* ---------- neon selector highlight ---------- */
+  (function initNeonSelector() {
+    const manifesto = document.querySelector('.manifesto');
+    const target = manifesto && manifesto.querySelector('em.neon-select');
+    if (!manifesto || !target || reducedMotion) return;
+
+    const layer = document.createElement('div');
+    layer.className = 'neon-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    manifesto.classList.add('neon-on');
+    manifesto.appendChild(layer);
+
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+    let boxes = [];
+    let caret = null;
+    let started = false;
+    let launched = false;
+    let drawing = false;
+    let resizePending = false;
+    let resizeTimer = 0;
+    let lastKey = '';
+
+    function measure() {
+      const range = document.createRange();
+      range.selectNodeContents(target);
+      const base = manifesto.getBoundingClientRect();
+      const fs = parseFloat(getComputedStyle(target).fontSize) || 24;
+      const px = fs * 0.35;
+      return Array.from(range.getClientRects())
+        .filter(r => r.width > 1 && r.height > 1)
+        .map(r => ({
+          left: r.left - base.left - px,
+          top: r.top - base.top,
+          width: r.width + px * 2,
+          height: r.height
+        }));
+    }
+
+    function rectKey(rects) {
+      return rects.map(r => [r.left, r.top, r.width, r.height].map(v => Math.round(v)).join(',')).join('|');
+    }
+
+    function finishBox(b) {
+      b.el.classList.add('on');
+      b.fill.style.clipPath = '';
+    }
+
+    function build() {
+      const rects = measure();
+      lastKey = rectKey(rects);
+      if (caret) { caret.remove(); caret = null; }
+      boxes.forEach(b => b.el.remove());
+      boxes = rects.map((r, i) => {
+        const el = document.createElement('div');
+        el.className = 'neon-box';
+        el.style.left = r.left + 'px';
+        el.style.top = r.top + 'px';
+        el.style.width = r.width + 'px';
+        el.style.height = r.height + 'px';
+        el.style.setProperty('--glow-delay', (0.75 + i * 0.18) + 's');
+        el.style.setProperty('--sheen-delay', (1.15 + i * 0.22) + 's');
+        const fill = document.createElement('span');
+        fill.className = 'neon-fill';
+        el.appendChild(fill);
+        layer.appendChild(el);
+        return { el, fill, rect: r };
+      });
+    }
+
+    function finishAll() {
+      boxes.forEach(finishBox);
+      if (caret) {
+        const c = caret;
+        caret = null;
+        c.style.opacity = '';
+        c.classList.add('out');
+        setTimeout(() => c.remove(), 320);
+      }
+      drawing = false;
+      if (resizePending) {
+        resizePending = false;
+        build();
+        boxes.forEach(finishBox);
+      }
+    }
+
+    function runDraw() {
+      if (!boxes.length || drawing) return;
+      drawing = true;
+
+      const gap = 110;
+      const baseDur = 860;
+      const totalWidth = boxes.reduce((sum, b) => sum + b.rect.width, 0) || 1;
+      const durations = boxes.map(b => Math.max(280, (b.rect.width / totalWidth) * baseDur));
+      const starts = [];
+      let total = 0;
+      durations.forEach((d, i) => {
+        starts.push(total);
+        total += d + (i < durations.length - 1 ? gap : 0);
+      });
+
+      boxes.forEach(b => { b.fill.style.clipPath = 'inset(0 100% 0 0)'; });
+
+      caret = document.createElement('span');
+      caret.className = 'neon-caret';
+      const first = boxes[0].rect;
+      caret.style.height = Math.max(18, first.height - 2) + 'px';
+      caret.style.transform = 'translate3d(' + first.left.toFixed(2) + 'px,' + (first.top + first.height / 2).toFixed(2) + 'px,0) translate(-50%,-50%)';
+      caret.style.opacity = '1';
+      layer.appendChild(caret);
+
+      const done = new Set();
+      const t0 = performance.now();
+
+      function frame(now) {
+        const t = now - t0;
+        for (let i = 0; i < boxes.length; i++) {
+          const local = clamp((t - starts[i]) / durations[i], 0, 1);
+          const p = ease(local);
+          boxes[i].fill.style.clipPath = 'inset(0 ' + ((1 - p) * 100).toFixed(2) + '% 0 0)';
+          if (local >= 1 && !done.has(i)) { done.add(i); finishBox(boxes[i]); }
+        }
+        if (caret) {
+          let idx = boxes.length - 1;
+          let local = 1;
+          for (let i = 0; i < boxes.length; i++) {
+            if (t < starts[i] + durations[i]) {
+              idx = i;
+              local = clamp((t - starts[i]) / durations[i], 0, 1);
+              break;
+            }
+          }
+          const r = boxes[idx].rect;
+          const x = r.left + r.width * ease(local);
+          const y = r.top + r.height / 2;
+          caret.style.height = Math.max(18, r.height - 2) + 'px';
+          caret.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) translate(-50%,-50%)';
+        }
+        if (t < total) requestAnimationFrame(frame);
+        else finishAll();
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function begin() {
+      if (started) return;
+      started = true;
+      build();
+      const go = () => {
+        if (launched) return;
+        launched = true;
+        setTimeout(runDraw, 720);
+      };
+      if (document.body.classList.contains('loaded')) {
+        go();
+      } else {
+        const mo = new MutationObserver(() => {
+          if (document.body.classList.contains('loaded')) {
+            mo.disconnect();
+            go();
+          }
+        });
+        mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+        setTimeout(() => { mo.disconnect(); if (!launched) go(); }, 4500);
+      }
+    }
+
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(begin);
+    else begin();
+
+    target.addEventListener('pointerenter', () => layer.classList.add('hot'));
+    target.addEventListener('pointerleave', () => layer.classList.remove('hot'));
+
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (!started) return;
+          const key = rectKey(measure());
+          if (key === lastKey) return;
+          lastKey = key;
+          if (drawing) { resizePending = true; return; }
+          build();
+          boxes.forEach(finishBox);
+        }, 150);
+      }).observe(manifesto);
+    }
+  })();
 </script>
 </body>
 </html>
