@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Shubham Yadav — WordPress &amp; PHP Developer</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131313'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='27' text-anchor='middle' fill='%23c8f31d'%3ESY%3C/text%3E%3C/svg%3E" />
-<meta name="description" content="Portfolio of Shubham Yadav — WordPress Developer at Wbcom Designs. PHP · MySQL · REST API · JavaScript. Building WordPress products BuddyNext, MediaVerse & Learnomy." />
+<meta name="description" content="Portfolio of Shubham Yadav — WordPress Developer at Wbcom Designs. PHP · MySQL · REST API · JavaScript. Building WordPress products BuddyNext, Learnomy & MediaVerse." />
 <meta name="theme-color" content="#f2efe6" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Shubham Yadav — WordPress &amp; PHP Developer" />
-<meta property="og:description" content="Portfolio of Shubham Yadav — WordPress Developer at Wbcom Designs. PHP · MySQL · REST API · JavaScript. Building WordPress products BuddyNext, MediaVerse & Learnomy." />
+<meta property="og:description" content="Portfolio of Shubham Yadav — WordPress Developer at Wbcom Designs. PHP · MySQL · REST API · JavaScript. Building WordPress products BuddyNext, Learnomy & MediaVerse." />
 <meta name="twitter:card" content="summary" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -317,7 +317,17 @@
   .cta-dark .kicker { font-family: "Space Mono", monospace; letter-spacing: .3em; text-transform: uppercase; font-size: .78rem; color: var(--lime); text-align: center; }
   .cta-dark h2 { font-family: Anton, sans-serif; text-transform: uppercase; text-align: center; line-height: .95; font-size: clamp(3rem, 11vw, 9.5rem); margin-top: 1rem; }
   .cta-dark h2 em { font-family: "Instrument Serif", serif; font-style: italic; text-transform: lowercase; color: var(--lime); font-weight: 400; }
-  .cta-center { display: flex; justify-content: center; margin: 2.6rem 0 4rem; }
+  .cta-center { display: flex; justify-content: center; margin: 2.6rem 0 1.4rem; }
+  .contact-direct { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .75rem .9rem; margin: 0 0 4rem; padding: 0 1.4rem; }
+  .contact-chip {
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem; max-width: 100%;
+    text-decoration: none; font-family: "Space Mono", monospace; font-size: .84rem; font-weight: 700;
+    color: var(--paper); border: 1.5px solid rgba(242,239,230,.32); border-radius: 999px;
+    padding: .68rem 1.15rem; transition: background .25s, color .25s, border-color .25s; will-change: transform;
+  }
+  .contact-chip .cc-label { font-size: .64rem; letter-spacing: .16em; text-transform: uppercase; color: var(--lime); transition: color .25s; }
+  .contact-chip:hover, .contact-chip:focus-visible { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .contact-chip:hover .cc-label, .contact-chip:focus-visible .cc-label { color: var(--ink); }
   .circle-btn {
     width: 168px; height: 168px; border-radius: 50%; background: var(--lime); color: var(--ink);
     display: grid; place-items: center; text-align: center; text-decoration: none; font-weight: 700;
@@ -486,7 +496,7 @@
       <div class="tile dark reveal right">
         <div class="t-label">Currently</div>
         <h3>Web Developer — Wbcom Designs</h3>
-        <p>Nov 2025 → Present. Community &amp; LMS products: BuddyNext, MediaVerse and Learnomy. Also exploring automation &amp; MCP.</p>
+        <p>Nov 2025 → Present. Community &amp; LMS products: BuddyNext, Learnomy and MediaVerse. Also exploring automation &amp; MCP.</p>
         <div class="big">2025</div>
       </div>
       <div class="tile lime reveal">
@@ -531,13 +541,29 @@
     <div class="sec-head reveal"><span class="no">03</span><h2>Selected work</h2><span class="hint">( 2023 — 2026 )</span></div>
 
     <article class="work-card reveal">
+      <a class="visual v7" href="https://buddynext.com/" target="_blank" rel="noopener noreferrer" aria-label="BuddyNext — open live site in a new tab">
+        <img class="v-shot" src="assets/work/buddynext.jpg" alt="BuddyNext homepage — The complete community platform for WordPress, with the Explore community screen preview" width="1440" height="945" loading="lazy" decoding="async" />
+        <span class="v-tag">Community</span>
+        <span class="v-live" aria-hidden="true">View live ↗</span>
+      </a>
+      <div class="work-meta">
+        <span class="w-index">01 / COMMUNITY PLATFORM</span>
+        <h3>BuddyNext — Community Platform</h3>
+        <div class="co">Wbcom Designs · Self-hosted</div>
+        <p>The complete community platform for WordPress — activity feed, spaces, member profiles, messaging and moderation in one self-hosted plugin.</p>
+        <ul><li>Activity feed, spaces, profiles &amp; messaging</li><li>Feed, forums, courses, events, jobs &amp; marketplace</li><li>REST API, hooks &amp; Gutenberg blocks</li></ul>
+        <div class="tags"><span class="tag fill">Community</span><span class="tag">WordPress</span><span class="tag">REST API</span></div>
+      </div>
+    </article>
+
+    <article class="work-card flip reveal">
       <a class="visual v1" href="https://learnomy.app/" target="_blank" rel="noopener noreferrer" aria-label="Learnomy — open live site in a new tab">
         <img class="v-shot" src="assets/work/learnomy.jpg" alt="Learnomy homepage — Run your academy on your own terms, with the course, quiz, certificate and instructor payout dashboard" width="1440" height="945" loading="lazy" decoding="async" />
         <span class="v-tag">Featured</span>
         <span class="v-live" aria-hidden="true">View live ↗</span>
       </a>
       <div class="work-meta">
-        <span class="w-index">01 / LMS PLUGIN</span>
+        <span class="w-index">02 / LMS PLUGIN</span>
         <h3>Learnomy — WordPress LMS</h3>
         <div class="co">Wbcom Designs · With checkout built in</div>
         <p>Running courses and online academies — course builder, quizzes, certificates, payments, instructor payouts and a REST API.</p>
@@ -546,14 +572,14 @@
       </div>
     </article>
 
-    <article class="work-card flip reveal">
+    <article class="work-card reveal">
       <a class="visual v2" href="https://wpmediaverse.com/" target="_blank" rel="noopener noreferrer" aria-label="MediaVerse — open live site in a new tab">
         <img class="v-shot" src="assets/work/mediaverse.jpg" alt="MediaVerse homepage — self-hosted photo and video sharing for WordPress members, with a photo collage and post preview" width="1440" height="945" loading="lazy" decoding="async" />
         <span class="v-tag">Featured</span>
         <span class="v-live" aria-hidden="true">View live ↗</span>
       </a>
       <div class="work-meta">
-        <span class="w-index">02 / MEDIA LIBRARY</span>
+        <span class="w-index">03 / MEDIA LIBRARY</span>
         <h3>MediaVerse — Photo &amp; Video Sharing</h3>
         <div class="co">Wbcom Designs · Self-hosted</div>
         <p>Your members' photos, videos and documents shouldn't live on a platform you don't control.</p>
@@ -562,14 +588,14 @@
       </div>
     </article>
 
-    <article class="work-card reveal">
+    <article class="work-card flip reveal">
       <a class="visual v3" href="https://codecanyon.net/item/woocommerce-dynamic-pricing-discounts-with-ai/24165502" target="_blank" rel="noopener noreferrer" aria-label="WooCommerce Dynamic Pricing &amp; Discounts with AI on CodeCanyon — opens in a new tab">
         <img class="v-shot" src="assets/work/dynamic-pricing.jpg" alt="CodeCanyon item page for WooCommerce Dynamic Pricing &amp; Discounts by RedefiningTheWeb" width="1440" height="945" loading="lazy" decoding="async" />
         <span class="v-tag">WooCommerce</span>
         <span class="v-live" aria-hidden="true">View live ↗</span>
       </a>
       <div class="work-meta">
-        <span class="w-index">03 / WOO EXTENSION</span>
+        <span class="w-index">04 / WOO EXTENSION</span>
         <h3>Dynamic Pricing &amp; Discounts with AI</h3>
         <div class="co">RTW Technologies</div>
         <p>Dynamic pricing and discount rules for WooCommerce stores, enhanced with AI.</p>
@@ -577,14 +603,14 @@
       </div>
     </article>
 
-    <article class="work-card flip reveal">
+    <article class="work-card reveal">
       <a class="visual v4" href="https://codecanyon.net/item/return-replace-refund-exchange-for-woocommerce-rma/33040745" target="_blank" rel="noopener noreferrer" aria-label="Return, Refund &amp; Replace for WooCommerce (RMA) on CodeCanyon — opens in a new tab">
         <img class="v-shot" src="assets/work/rma.jpg" alt="CodeCanyon item page for Return Replace Refund &amp; Exchange for WooCommerce RMA by RedefiningTheWeb" width="1440" height="945" loading="lazy" decoding="async" />
         <span class="v-tag">WooCommerce</span>
         <span class="v-live" aria-hidden="true">View live ↗</span>
       </a>
       <div class="work-meta">
-        <span class="w-index">04 / WOO EXTENSION</span>
+        <span class="w-index">05 / WOO EXTENSION</span>
         <h3>Return, Refund &amp; Replace</h3>
         <div class="co">RTW Technologies</div>
         <p>Complete returns, refunds and replacement workflow built for WooCommerce stores.</p>
@@ -592,14 +618,14 @@
       </div>
     </article>
 
-    <article class="work-card reveal">
+    <article class="work-card flip reveal">
       <a class="visual v5" href="https://woocommerce.com/products/whatsapp-notification-and-messaging/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Notification and Messaging for WooCommerce on the WooCommerce Marketplace — opens in a new tab">
         <img class="v-shot" src="assets/work/whatsapp.jpg" alt="WooCommerce Marketplace listing for WhatsApp Notification and Messaging for WooCommerce by RedefiningTheWeb" width="1440" height="945" loading="lazy" decoding="async" />
         <span class="v-tag">WooCommerce</span>
         <span class="v-live" aria-hidden="true">View live ↗</span>
       </a>
       <div class="work-meta">
-        <span class="w-index">05 / INTEGRATION</span>
+        <span class="w-index">06 / INTEGRATION</span>
         <h3>WhatsApp Order Notifications</h3>
         <div class="co">RTW Technologies</div>
         <p>WhatsApp Business order notifications for WooCommerce stores.</p>
@@ -607,34 +633,18 @@
       </div>
     </article>
 
-    <article class="work-card flip reveal">
+    <article class="work-card reveal">
       <a class="visual v6" href="https://redefiningtheweb.com/product/pdf-file-name-add-on-for-cf7/2112/" target="_blank" rel="noopener noreferrer" aria-label="PDF File Name Add-on for Contact Form 7 on RedefiningTheWeb — opens in a new tab">
         <img class="v-shot" src="assets/work/pdf-addon.jpg" alt="RedefiningTheWeb product page for the PDF File Name Add-on for Contact Form 7" width="1440" height="945" loading="lazy" decoding="async" />
         <span class="v-tag">Form Add-on</span>
         <span class="v-live" aria-hidden="true">View live ↗</span>
       </a>
       <div class="work-meta">
-        <span class="w-index">06 / WP ADD-ON</span>
+        <span class="w-index">07 / WP ADD-ON</span>
         <h3>PDF File Name Add-on for CF7</h3>
         <div class="co">RTW Technologies · Contact Form 7</div>
         <p>Custom PDF file naming for Contact Form 7 PDF &amp; Database submissions.</p>
         <div class="tags"><span class="tag fill">Contact Form 7</span><span class="tag">PDF</span></div>
-      </div>
-    </article>
-
-    <article class="work-card reveal">
-      <a class="visual v7" href="https://buddynext.com/" target="_blank" rel="noopener noreferrer" aria-label="BuddyNext — open live site in a new tab">
-        <img class="v-shot" src="assets/work/buddynext.jpg" alt="BuddyNext homepage — The complete community platform for WordPress, with the Explore community screen preview" width="1440" height="945" loading="lazy" decoding="async" />
-        <span class="v-tag">Community</span>
-        <span class="v-live" aria-hidden="true">View live ↗</span>
-      </a>
-      <div class="work-meta">
-        <span class="w-index">07 / COMMUNITY PLATFORM</span>
-        <h3>BuddyNext — Community Platform</h3>
-        <div class="co">Wbcom Designs · Self-hosted</div>
-        <p>The complete community platform for WordPress — activity feed, spaces, member profiles, messaging and moderation in one self-hosted plugin.</p>
-        <ul><li>Activity feed, spaces, profiles &amp; messaging</li><li>Feed, forums, courses, events, jobs &amp; marketplace</li><li>REST API, hooks &amp; Gutenberg blocks</li></ul>
-        <div class="tags"><span class="tag fill">Community</span><span class="tag">WordPress</span><span class="tag">REST API</span></div>
       </div>
     </article>
   </div></section>
@@ -646,7 +656,7 @@
     <div class="exp-row reveal">
       <div><div class="role">Web Developer</div><div class="org">Wbcom Designs</div></div>
       <div class="period">NOV 2025 — PRESENT</div><div aria-hidden="true">↗</div>
-      <p class="exp-detail">WordPress community &amp; LMS products (BuddyNext, MediaVerse, Learnomy) with PHP, MySQL, REST APIs and JavaScript — plus automation &amp; MCP work.</p>
+      <p class="exp-detail">WordPress community &amp; LMS products (BuddyNext, Learnomy, MediaVerse) with PHP, MySQL, REST APIs and JavaScript — plus automation &amp; MCP work.</p>
     </div>
     <div class="exp-row reveal">
       <div><div class="role">Software Developer</div><div class="org">RTW Technologies Pvt. Ltd.</div></div>
@@ -694,6 +704,10 @@
     <h2 class="reveal">Let's work<br/><em>together</em></h2>
     <div class="cta-center reveal">
       <a class="circle-btn magnetic" href="https://www.linkedin.com/in/shubham-yadav-766628177/" target="_blank" rel="noopener">Connect<br/>on LinkedIn ↗</a>
+    </div>
+    <div class="contact-direct reveal">
+      <a class="contact-chip magnetic" href="mailto:sk33142612@gmail.com" aria-label="Email Shubham Yadav at sk33142612@gmail.com"><span class="cc-label">Email</span> sk33142612@gmail.com <span aria-hidden="true">↗</span></a>
+      <a class="contact-chip magnetic" href="https://wa.me/918005097458" target="_blank" rel="noopener" aria-label="Message Shubham Yadav on WhatsApp at +91 80050 97458 (opens in a new tab)"><span class="cc-label">WhatsApp</span> +91 80050 97458 <span aria-hidden="true">↗</span></a>
     </div>
     <div class="footer-bar">
       <span>© <span id="year2">2026</span> Shubham Yadav</span>
